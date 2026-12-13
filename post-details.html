@@ -1,11 +1,99 @@
+
 <!DOCTYPE html>
-<html lang = "en">
+<html lang="en">
+
 <head>
-    <title>Whispr</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Whispr - Post Details</title>
+
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
-    <h1>Whispr</h1>
-    <h2>Post-Details</h2>
+
+    <header>
+        <h1>Whispr!</h1>
+        <p>Your campus. Your voice. Your space.</p>
+    </header>
+
+    <nav>
+        <a href="feed.html">Home</a>
+        <a href="create-post.html">Create Post</a>
+        <a href="index.html">Logout</a>
+    </nav>
+
+    <main>
+
+        <section>
+
+            <h2>How can I prepare for my upcoming exams?</h2>
+
+            <p><strong>Category:</strong> Academics</p>
+
+            <p>
+                My semester exams are approaching.
+                Can anyone suggest some effective study
+                techniques and useful resources?
+            </p>
+
+            <p><strong>Posted anonymously</strong></p>
+
+            <hr>
+
+            <p>
+                <button type="button">Upvote</button>
+                <button type="button">Downvote</button>
+            </p>
+
+        </section>
+
+        <section>
+
+            <h3>Comments</h3>
+
+            <article>
+                <p><strong>Anonymous Student 1</strong></p>
+                <p>Try solving previous year question papers.</p>
+            </article>
+
+            <article>
+                <p><strong>Anonymous Student 2</strong></p>
+                <p>Make a timetable and follow it consistently.</p>
+            </article>
+
+            <hr>
+
+            <h3>Add a Comment</h3>
+
+            <form>
+
+                <label for="comment">Your Comment</label>
+
+                <textarea
+                    id="comment"
+                    name="comment"
+                    rows="4"
+                    placeholder="Write your comment here..."
+                    required
+                ></textarea>
+
+                <button type="submit">Post Comment</button>
+
+            </form>
+
+        </section>
+
+        <p>
+            <a href="feed.html">Back to Discussion Feed</a>
+        </p>
+
+    </main>
+
+    <footer>
+        <p>Whispr - Your campus. Your voice.</p>
+    </footer>
+
 </body>
 </html>
