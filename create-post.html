@@ -1,11 +1,87 @@
+
 <!DOCTYPE html>
-<html lang = "en">
+<html lang="en">
+
 <head>
-    <title>Whispr</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Whispr - Create Post</title>
+
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
-    <h1>Whispr</h1>
-    <h2>Create-Post</h2>
+
+    <header>
+        <h1>Whispr!</h1>
+        <p>Your campus. Your voice. Your space.</p>
+    </header>
+
+    <nav>
+        <a href="feed.html">Home</a>
+        <a href="index.html">Logout</a>
+    </nav>
+
+    <main>
+
+        <div class="form-container">
+
+            <h2>Create a Post</h2>
+
+            <p>
+                Share your thoughts, ask questions
+                and start a discussion anonymously.
+            </p>
+
+            <form>
+
+                <label for="category">Choose Category</label>
+
+                <select id="category" name="category" required>
+                    <option value="">Select a category</option>
+                    <option value="academics">Academics</option>
+                    <option value="hostel">Hostel</option>
+                    <option value="campus-life">Campus Life</option>
+                    <option value="food">Food</option>
+                    <option value="general">General</option>
+                </select>
+
+                <label for="post-title">Post Title</label>
+
+                <input
+                    type="text"
+                    id="post-title"
+                    name="post-title"
+                    placeholder="Enter your post title"
+                    required
+                >
+
+                <label for="post-description">Your Thoughts</label>
+
+                <textarea
+                    id="post-description"
+                    name="post-description"
+                    rows="6"
+                    placeholder="Write your thoughts or questions here..."
+                    required
+                ></textarea>
+
+                <button type="submit">Publish Post</button>
+
+            </form>
+
+            <p>
+                <a href="feed.html">Back to Discussion Feed</a>
+            </p>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Whispr - Your campus. Your voice.</p>
+    </footer>
+
 </body>
 </html>
