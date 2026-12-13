@@ -1,106 +1,277 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:wght@400;600&display=swap");
+
+:root {
+    --paper: #eceef5;
+    --surface: #ffffff;
+    --ink: #1b1e3a;
+    --ink-soft: #565b7e;
+    --line: #d6d9e6;
+    --accent: #0f8b8d;
+    --accent-ink: #ffffff;
+    --font-head: "Bricolage Grotesque", sans-serif;
+--font-body: "Source Sans 3", sans-serif;
+}
+
 body {
-    background-color: #f4f6fb;
-    font-family: Arial, sans-serif;
-    color: #222222;
+    margin: 0;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-head);
+    line-height: 1.15;
 }
 
 header {
-    background-color: #252b48;
+    background-color: var(--ink);
     color: white;
     text-align: center;
-    padding: 30px;
+    padding: 55px 20px 65px;
 }
 
 header h1 {
-    font-size: 36px;
-    margin-bottom: 5px;
+    font-family: var(--font-head);
+    font-size: 56px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    margin-bottom: 8px;
 }
 
 header p {
-    margin-top: 5px;
-}
-
-nav {
-    background-color: #ffffff;
-    padding: 15px;
-    text-align: center;
-}
-
-nav a {
-    text-decoration: none;
-    color: #252b48;
-    margin: 15px;
-    font-weight: bold;
+    color: #b9bee0;
+    font-size: 18px;
+    margin: 0;
 }
 
 h2 {
-    color: #2a1da0;
+    color: var(--ink);
 }
 
 section {
-    background-color: white;
-    padding: 20px;
-    margin: 20px;
-    border: 1px solid #dddddd;
+    margin: 25px 0;
+    padding: 10px 0;
 }
 
 nav {
+    position: sticky;
+    top: 10px;
+    z-index: 10;
+
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 30px;
-    padding: 20px;
-    background-color: white;
+    flex-wrap: wrap;
+    gap: 5px;
+
+    width: fit-content;
+    max-width: calc(100% - 30px);
+    margin: -25px auto 0;
+    padding: 7px;
+
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 50px;
+
+    box-shadow: 0 8px 25px rgba(27, 30, 58, 0.12);
 }
 
+nav a {
+    padding: 10px 20px;
+    border-radius: 50px;
+
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: background-color 0.3s, color 0.3s;
+}
+
+nav a:hover {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+}
+
+
 .post-card {
-    background-color: white;
-    padding: 20px;
-    margin: 20px;
-    border: 1px solid #dddddd;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    transition: 0.3s;
+    background-color: var(--surface);
+    padding: 25px;
+    margin: 25px 0;
+
+    border: 1px solid var(--line);
+    border-radius: 18px;
+
+    box-shadow: 0 8px 25px rgba(27, 30, 58, 0.08);
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .post-card:hover {
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    transform: translateY(-4px);
+
+    box-shadow: 0 12px 30px rgba(27, 30, 58, 0.14);
+}
+
+.post-card h3 {
+    color: var(--ink);
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.post-card p strong {
+    color: var(--accent);
+}
+
+.post-card a {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 18px;
+
+    background-color: var(--accent);
+    color: white;
+
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 50px;
+
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.post-card a:hover {
+    background-color: var(--ink);
+    transform: translateX(4px);
 }
 
 .form-container {
-    max-width: 400px;
-    margin: 30px auto;
-    padding: 25px;
-    background-color: white;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    max-width: 450px;
+    margin: 40px auto;
+    padding: 35px;
+
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+
+    box-shadow: 0 10px 30px rgba(27, 30, 58, 0.08);
 }
+
+.form-container h2 {
+    text-align: center;
+    color: var(--ink);
+    margin-bottom: 25px;
+}
+
 
 input,
 textarea,
 select {
     width: 100%;
-    padding: 12px;
-    margin: 8px 0;
-    border: 1px solid #cccccc;
-    border-radius: 6px;
+    padding: 13px 15px;
+    margin: 8px 0 16px;
+
+    border: 1px solid var(--line);
+    border-radius: 10px;
+
+    background-color: var(--surface);
+    color: var(--ink);
+
+    font-family: var(--font-body);
+    font-size: 16px;
+
     box-sizing: border-box;
+    transition: border-color 0.3s, box-shadow 0.3s;
 }
 
 button {
-    background-color: #252b48;
-    color: white;
-    padding: 12px 20px;
+    background-color: var(--accent);
+    color: var(--accent-ink);
+    padding: 13px 22px;
     border: none;
-    border-radius: 6px;
+    border-radius: 50px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 600;
     cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
 }
 
 button:hover {
-    background-color: #3c456d;
+    background-color: var(--ink);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(27, 30, 58, 0.15);
 }
 
 .form-container button {
     width: 100%;
     margin-top: 15px;
+}
+
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 20px 10px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    section {
+        margin: 10px;
+        padding: 15px;
+    }
+
+    .post-card {
+        margin: 10px;
+        padding: 15px;
+    }
+
+    .form-container {
+        width: auto;
+        margin: 20px 10px;
+        padding: 20px;
+    }
+
+}
+
+textarea {
+    font-family: var(--font-body);
+    resize: vertical;
+}
+
+.form-container p {
+    line-height: 1.5;
+}
+
+main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 35px 20px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(15, 139, 141, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+footer {
+    text-align: center;
+    padding: 25px 20px;
+    color: var(--ink-soft);
+    margin-top: 30px;
 }
