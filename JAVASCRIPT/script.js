@@ -64,11 +64,14 @@ if (postForm !== null) {
         }
         else {
     let newPost = {
-        category: category,
-        title: title,
-        description: description,
-        comments: []
-    };
+    category: category,
+    title: title,
+    description: description,
+    comments: [],
+    upvotes: 0,
+    downvotes: 0,
+    userVote: null
+};
 
     let posts = JSON.parse(localStorage.getItem("posts"));
 
@@ -96,49 +99,86 @@ if (postsContainer !== null) {
 
     let savedPosts = JSON.parse(localStorage.getItem("posts"));
 
-    if (savedPosts !== null) {
+if (savedPosts === null) {
+    savedPosts = [];
+}
+
+if (savedPosts.length === 0) {
+
+    postsContainer.textContent = "No discussions yet. Be the first to start one!";
+
+    postsContainer.classList.add("empty-feed-message");
+
+}
+else {
 
         for (let i = 0; i < savedPosts.length; i++) {
 
             let postCard = document.createElement("article");
 
-            postCard.className = "post-card";
+postCard.className = "post-card";
 
-            let postTitle = document.createElement("h3");
+postCard.dataset.category = savedPosts[i].category;
 
-            postTitle.textContent = savedPosts[i].title;
+let postTitle = document.createElement("h3");
+postTitle.textContent = savedPosts[i].title;
+postCard.appendChild(postTitle);
 
-            postCard.appendChild(postTitle);
-            let postCategory = document.createElement("p");
+let postCategory = document.createElement("p");
 
 let categoryName = savedPosts[i].category;
-
 categoryName = categoryName.charAt(0).toUpperCase() + categoryName.slice(1);
 
 postCategory.innerHTML = "<strong>Category:</strong> " + categoryName;
-
 postCard.appendChild(postCategory);
+
+let postDescription = document.createElement("p");
+postDescription.textContent = savedPosts[i].description;
+postCard.appendChild(postDescription);
+
 let anonymousLabel = document.createElement("p");
 
-anonymousLabel.textContent = "Posted anonymously";
+let anonymousText = document.createElement("strong");
+
+anonymousText.textContent = "Posted anonymously";
+
+anonymousLabel.appendChild(anonymousText);
 
 postCard.appendChild(anonymousLabel);
+
 let postLink = document.createElement("a");
-
 postLink.href = "post-details.html?index=" + i;
-
 postLink.textContent = "Read Full Discussion";
-
 postCard.appendChild(postLink);
-            postsContainer.appendChild(postCard);
-            let separator = document.createElement("hr");
 
+let deleteButton = document.createElement("button");
+
+deleteButton.textContent = "Delete Post";
+
+deleteButton.classList.add("delete-post-btn");
+
+postCard.appendChild(deleteButton);
+
+deleteButton.addEventListener("click", () => {
+
+    let confirmDelete = confirm("Are you sure you want to delete this post?");
+
+    if (confirmDelete) {
+
+        savedPosts.splice(i, 1);
+
+        localStorage.setItem("posts", JSON.stringify(savedPosts));
+
+        window.location.reload();
+
+    }
+
+});
+
+postsContainer.appendChild(postCard);
+
+let separator = document.createElement("hr");
 postsContainer.appendChild(separator);
-            let postDescription = document.createElement("p");
-
-postDescription.textContent = savedPosts[i].description;
-
-postCard.appendChild(postDescription);
 
         }
 
@@ -146,7 +186,36 @@ postCard.appendChild(postDescription);
 
 }
 
+let categoryButtons = document.querySelectorAll(".category-btn");
+
+let postCards = document.querySelectorAll(".post-card");
+
+for (let i = 0; i < categoryButtons.length; i++) {
+
+    categoryButtons[i].addEventListener("click", () => {
+
+        let selectedCategory = categoryButtons[i].dataset.category;
+
+        for (let j = 0; j < postCards.length; j++) {
+
+            let postCategory = postCards[j].dataset.category;
+
+            if (selectedCategory === "all" || selectedCategory === postCategory) {
+                postCards[j].style.display = "";
+            }
+            else {
+                postCards[j].style.display = "none";
+            }
+
+        }
+
+    });
+
+}
+
 let postDetailsContainer = document.getElementById("dynamic-post-details");
+
+postDetailsContainer.classList.add("post-details-card");
 
 if (postDetailsContainer !== null) {
 
@@ -162,8 +231,22 @@ if (postDetailsContainer !== null) {
         if (selectedPost.comments === undefined) {
     selectedPost.comments = [];
 }
+
+if (selectedPost.upvotes === undefined) {
+    selectedPost.upvotes = 0;
+}
+
+if (selectedPost.downvotes === undefined) {
+    selectedPost.downvotes = 0;
+}
+
+if (selectedPost.userVote === undefined) {
+    selectedPost.userVote = null;
+}
 localStorage.setItem("posts", JSON.stringify(savedPosts));
 let commentsContainer = document.getElementById("comments-container");
+commentsContainer.classList.add("comments-list");
+
 let commentInput = document.getElementById("comment-input");
 let commentSubmit = document.getElementById("comment-submit");
 if (commentsContainer !== null) {
@@ -173,6 +256,7 @@ if (commentsContainer !== null) {
         let commentElement = document.createElement("p");
 
         commentElement.textContent = selectedPost.comments[i];
+        commentElement.classList.add("comment-item");
 
         commentsContainer.appendChild(commentElement);
     }
@@ -192,6 +276,7 @@ if (commentsContainer !== null) {
 
             let commentElement = document.createElement("p");
             commentElement.textContent = commentText;
+            commentElement.classList.add("comment-item");
 
             commentsContainer.appendChild(commentElement);
 
@@ -225,6 +310,68 @@ let anonymousLabel = document.createElement("p");
 anonymousLabel.textContent = "Posted anonymously";
 
 postDetailsContainer.appendChild(anonymousLabel);
+
+let voteCount = document.createElement("p");
+voteCount.textContent = "Upvotes: " + selectedPost.upvotes +
+    " | Downvotes: " + selectedPost.downvotes;
+
+    voteCount.classList.add("vote-count");
+
+postDetailsContainer.appendChild(voteCount);
+
+let upvoteButton = document.createElement("button");
+upvoteButton.textContent = "▲ Upvote";
+upvoteButton.classList.add("upvote-btn");
+
+postDetailsContainer.appendChild(upvoteButton);
+
+upvoteButton.addEventListener("click", () => {
+
+    if (selectedPost.userVote === "upvote") {
+        return;
+    }
+
+    if (selectedPost.userVote === "downvote") {
+        selectedPost.downvotes--;
+    }
+
+    selectedPost.upvotes++;
+
+    selectedPost.userVote = "upvote";
+
+    localStorage.setItem("posts", JSON.stringify(savedPosts));
+
+    voteCount.textContent = "Upvotes: " + selectedPost.upvotes +
+        " | Downvotes: " + selectedPost.downvotes;
+
+});
+
+let downvoteButton = document.createElement("button");
+downvoteButton.textContent = "▼ Downvote";
+downvoteButton.classList.add("downvote-btn");
+
+postDetailsContainer.appendChild(downvoteButton);
+
+downvoteButton.addEventListener("click", () => {
+
+    if (selectedPost.userVote === "downvote") {
+        return;
+    }
+
+    if (selectedPost.userVote === "upvote") {
+        selectedPost.upvotes--;
+    }
+
+    selectedPost.downvotes++;
+
+    selectedPost.userVote = "downvote";
+
+    localStorage.setItem("posts", JSON.stringify(savedPosts));
+
+    voteCount.textContent = "Upvotes: " + selectedPost.upvotes +
+        " | Downvotes: " + selectedPost.downvotes;
+
+});
 
     }
 

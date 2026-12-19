@@ -26,8 +26,10 @@
 
     <main>
 
+        <!-- Feed Introduction -->
         <section>
             <h2>Student Discussion Feed</h2>
+
             <p>Welcome to your campus discussion space!</p>
 
             <p>
@@ -38,40 +40,53 @@
             <a href="create-post.html">Create a New Post</a>
         </section>
 
+        <!-- Discussion Feed -->
         <section>
 
-            <h2>Recent Discussion</h2>
-             <div id="posts-container"></div>
+            <h2>Recent Discussions</h2>
 
-            <article class="post-card">
+            <!-- Category Filters -->
+            <div id="category-filters">
 
-                <h3>How is the hostel food?</h3>
+                <button class="category-btn" data-category="all">
+                    All
+                </button>
 
-                <p><strong>Category:</strong> Hostel</p>
+                <button class="category-btn" data-category="academics">
+                    Academics
+                </button>
 
-                <p>
-                    What do you think about the food quality
-                    in our hostel mess? Share your experiences
-                    and suggestions.
-                </p>
+                <button class="category-btn" data-category="hostel">
+                    Hostel
+                </button>
 
-                <p><strong>Posted anonymously</strong></p>
+                <button class="category-btn" data-category="campus-life">
+                    Campus Life
+                </button>
 
-                <a href="post-details.html">
-                    Read Full Discussion
-                </a>
+                <button class="category-btn" data-category="food">
+                    Food
+                </button>
 
-               </div>
-            </article>
+                <button class="category-btn" data-category="general">
+                    General
+                </button>
 
-            
+            </div>
+
+            <!-- Dynamic Posts -->
+            <div id="posts-container"></div>
+
         </section>
 
     </main>
 
     <footer>
         <p>Whispr - Your campus, your voice.</p>
+        <p>Made for students, by students.</p>
     </footer>
-<script src="../JAVASCRIPT/script.js"></script>
+
+    <script src="../JAVASCRIPT/script.js"></script>
+
 </body>
 </html>

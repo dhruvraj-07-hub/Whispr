@@ -1,6 +1,10 @@
 
 @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:wght@400;600&display=swap");
 
+* {
+    box-sizing: border-box;
+}
+
 :root {
     --paper: #eceef5;
     --surface: #ffffff;
@@ -10,7 +14,7 @@
     --accent: #0f8b8d;
     --accent-ink: #ffffff;
     --font-head: "Bricolage Grotesque", sans-serif;
---font-body: "Source Sans 3", sans-serif;
+    --font-body: "Source Sans 3", sans-serif;
 }
 
 body {
@@ -53,7 +57,6 @@ h2 {
 
 section {
     margin: 25px 0;
-    padding: 10px 0;
 }
 
 nav {
@@ -93,6 +96,12 @@ nav a {
 nav a:hover {
     background-color: var(--accent);
     color: var(--accent-ink);
+}
+
+a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 5px;
 }
 
 
@@ -180,7 +189,6 @@ select {
     font-family: var(--font-body);
     font-size: 16px;
 
-    box-sizing: border-box;
     transition: border-color 0.3s, box-shadow 0.3s;
 }
 
@@ -203,6 +211,11 @@ button:hover {
     box-shadow: 0 6px 15px rgba(27, 30, 58, 0.15);
 }
 
+button:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+}
+
 .form-container button {
     width: 100%;
     margin-top: 15px;
@@ -216,21 +229,25 @@ button:hover {
     }
 
     header h1 {
-        font-size: 28px;
-    }
-
+    font-size: 36px;
+    letter-spacing: -1px;
+}
     nav {
-        flex-direction: column;
-        gap: 15px;
-    }
+    width: calc(100% - 30px);
+    border-radius: 20px;
+    gap: 3px;
+}
 
+nav a {
+    padding: 9px 12px;
+    font-size: 14px;
+}
     section {
-        margin: 10px;
-        padding: 15px;
-    }
+    margin: 10px 0;
+}
 
     .post-card {
-        margin: 10px;
+        margin: 10px 0;
         padding: 15px;
     }
 
@@ -243,7 +260,6 @@ button:hover {
 }
 
 textarea {
-    font-family: var(--font-body);
     resize: vertical;
 }
 
@@ -265,8 +281,11 @@ select:focus {
     box-shadow: 0 0 0 3px rgba(15, 139, 141, 0.15);
 }
 
-* {
-    box-sizing: border-box;
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
 footer {
@@ -274,4 +293,96 @@ footer {
     padding: 25px 20px;
     color: var(--ink-soft);
     margin-top: 30px;
+}
+
+.delete-post-btn {
+    margin-left: 12px;
+}
+
+#category-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.category-btn {
+    padding: 9px 16px;
+    margin: 5px;
+    background-color: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    font-size: 14px;
+}
+
+.category-btn:hover {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+}
+
+.post-details-card {
+    background-color: var(--surface);
+    padding: 30px;
+    margin: 25px 0;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(27, 30, 58, 0.08);
+}
+
+.post-details-card h2 {
+    color: var(--ink);
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.vote-count {
+    color: var(--ink-soft);
+    font-weight: 600;
+    margin: 20px 0;
+}
+
+.upvote-btn {
+    margin-right: 10px;
+}
+
+.upvote-btn:hover {
+    background-color: #0b7072;
+}
+
+.downvote-btn {
+    background-color: #c45b63;
+}
+
+.downvote-btn:hover {
+    background-color: #a9434b;
+}
+
+.comment-item {
+    background-color: var(--paper);
+    padding: 12px 16px;
+    margin: 12px 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--ink);
+}
+
+.comments-list {
+    margin-top: 15px;
+}
+
+.empty-feed-message {
+    text-align: center;
+    padding: 35px 20px;
+    margin: 25px 0;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    color: var(--ink-soft);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+button {
+    touch-action: manipulation;
 }

@@ -1,8 +1,13 @@
 
 <!DOCTYPE html>
-<html lang = "en">
+<html lang="en">
+
 <head>
-    <title>Whispr - Feed</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Whispr - Home</title>
+
     <link rel="stylesheet" href="../CSS/style.css">
 </head>
 
@@ -10,9 +15,7 @@
 
     <header>
         <h1>Whispr!</h1>
-        <p>Your campus. Your voice. Your space.
-            id="tagline"
-        </p>
+        <p id="tagline">Your campus. Your voice. Your space.</p>
     </header>
 
     <nav>
@@ -21,79 +24,86 @@
         <a href="register.html">Register</a>
     </nav>
 
-    <hr>
-
     <main>
 
+        <!-- Welcome Section -->
         <section>
-           <h1 id="main-heading">Welcome to Whispr!</h1>
+            <h2 id="main-heading">Welcome to Whispr!</h2>
+
             <p>
                 Share your thoughts, ask questions
                 and join campus discussions anonymously.
             </p>
+
+            <a href="register.html">Join Whispr</a>
+            <a href="login.html">Login</a>
         </section>
 
+        <!-- Categories Section -->
         <section>
-            <h2>Categories</h2>
+            <h2>Explore Categories</h2>
 
-           <ul>
-    <li>Academics</li>
-    <li>Hostel</li>
-    <li>Campus Life</li>
-    <li>Food</li>
-    <li>General</li>
-</ul>
+            <ul>
+                <li>Academics</li>
+                <li>Hostel</li>
+                <li>Campus Life</li>
+                <li>Food</li>
+                <li>General</li>
+            </ul>
         </section>
 
-        <hr>
-
+        <!-- Public Discussion Preview -->
         <section>
-            <h2>Discussion Feed</h2>
+            <h2>Recent Discussions</h2>
 
-            <h3>What are your thoughts about campus life?</h3>
-<h4>Sample Post</h4>
-            <article>
-                
-                    <h3>How to prepare for semester exams?</h3>
+            <article class="post-card">
+                <h3>How to prepare for semester exams?</h3>
 
-        <p><strong>Category:</strong> Academics</p>
+                <p><strong>Category:</strong> Academics</p>
 
-        <p>
-            What are some effective ways to prepare for
-            semester exams? Please share your study tips
-            and useful resources.
-        </p>
-        <a href="example-post.html">Read Full Discussion</a>
-    </article>
-        <hr>
-        <article>
-        <h3>How is the hostel food?</h3>
-
-        <p><strong>Category:</strong> Hostel</p>
-
-        <p>
-            What do you think about the food quality
-            in our hostel mess? Share your experiences
-            and suggestions.
-    
+                <p>
+                    What are some effective ways to prepare for
+                    semester exams? Please share your study tips
+                    and useful resources.
                 </p>
-                <a href="example-post-hostel.html">Read Full Discussion</a>
+
+                <p>Posted anonymously</p>
+
+                <a href="example-post.html">
+                    Read Full Discussion
+                </a>
             </article>
-<hr>
+
+            <hr>
+
+            <article class="post-card">
+                <h3>How is the hostel food?</h3>
+
+                <p><strong>Category:</strong> Hostel</p>
+
+                <p>
+                    What do you think about the food quality
+                    in our hostel mess? Share your experiences
+                    and suggestions.
+                </p>
+
+                <p>Posted anonymously</p>
+
+                <a href="example-post-hostel.html">
+                    Read Full Discussion
+                </a>
+            </article>
+
         </section>
-        <button id="welcome-btn">Click Me</button>
-        <input type="text" id="student-name" placeholder="Enter your name">
-
-<button id="submit-name">Submit</button>
-
-<p id="output"></p>
 
     </main>
 
-   <footer>
-    <p>Whispr - Your campus, your voice.</p>
-    <p>Made for students, by students.</p>
-</footer>
-<script src="../JAVASCRIPT/script.js"></script>
+    <footer>
+        <p>Whispr - Your campus, your voice.</p>
+        <p>Made for students, by students.</p>
+    </footer>
+
+    <script src="../JAVASCRIPT/script.js"></script>
+
 </body>
 </html>
