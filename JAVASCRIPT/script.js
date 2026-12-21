@@ -1,48 +1,25 @@
-let heading = document.getElementById("main-heading");
+// REUSABLE LOCAL STORAGE FUNCTIONS
 
-if (heading !== null) {
+function getSavedPosts() {
+    try {
+        let posts = JSON.parse(localStorage.getItem("posts"));
 
-    console.log(heading);
-
-    heading.textContent = "Your Campus. Your Voice. Your Whispr!";
-    heading.style.color = "teal";
-    heading.style.fontSize = "50px";
-
-}
-let tagline = document.querySelector("#tagline");
-
-console.log(tagline);
-
-let welcomeButton = document.getElementById("welcome-btn");
-
-if (welcomeButton !== null) {
-
-    welcomeButton.addEventListener("click", () => {
-        heading.textContent = "Welcome to your anonymous campus community!";
-    });
-
-}
-
-let nameInput = document.getElementById("student-name");
-let submitButton = document.getElementById("submit-name");
-let output = document.getElementById("output");
-
-if (submitButton !== null) {
-
-    submitButton.addEventListener("click", () => {
-
-        let studentName = nameInput.value.trim();
-
-        if (studentName === "") {
-            output.textContent = "Please enter your name!";
-        }
-        else {
-            output.textContent = "Welcome, " + studentName + "!";
+        if (!Array.isArray(posts)) {
+            posts = [];
         }
 
-    });
-
+        return posts;
+    }
+    catch (error) {
+        console.error("Error reading saved posts:", error);
+        return [];
+    }
 }
+function savePosts(posts) {
+    localStorage.setItem("posts", JSON.stringify(posts));
+}
+
+// CREATE POST PAGE
 
 let postForm = document.getElementById("post-form");
 
@@ -63,316 +40,366 @@ if (postForm !== null) {
             alert("Please fill in all the fields!");
         }
         else {
-    let newPost = {
-    category: category,
-    title: title,
-    description: description,
-    comments: [],
-    upvotes: 0,
-    downvotes: 0,
-    userVote: null
-};
+            let newPost = {
+                category: category,
+                title: title,
+                description: description,
+                comments: [],
+                upvotes: 0,
+                downvotes: 0,
+                userVote: null
+            };
 
-    let posts = JSON.parse(localStorage.getItem("posts"));
+            let posts = getSavedPosts();
 
-    if (posts === null) {
-        posts = [];
-    }
+            posts.push(newPost);
 
-    posts.push(newPost);
+            savePosts(posts);
 
-    let postString = JSON.stringify(posts);
+            alert("Your post has been saved!");
 
-    localStorage.setItem("posts", postString);
-
-    alert("Your post has been saved!");
-
-    postForm.reset();
-}
+            postForm.reset();
+        }
     });
 
 }
 
+// FEED PAGE
+
 let postsContainer = document.getElementById("posts-container");
+
+let searchInput = document.getElementById("post-search");
 
 if (postsContainer !== null) {
 
-    let savedPosts = JSON.parse(localStorage.getItem("posts"));
+    let savedPosts = getSavedPosts();
 
-if (savedPosts === null) {
-    savedPosts = [];
-}
+    if (savedPosts.length === 0) {
 
-if (savedPosts.length === 0) {
+        postsContainer.textContent = "No discussions yet. Be the first to start one!";
 
-    postsContainer.textContent = "No discussions yet. Be the first to start one!";
+        postsContainer.classList.add("empty-feed-message");
 
-    postsContainer.classList.add("empty-feed-message");
-
-}
-else {
+    }
+    else {
 
         for (let i = 0; i < savedPosts.length; i++) {
 
             let postCard = document.createElement("article");
 
-postCard.className = "post-card";
+            postCard.className = "post-card";
 
-postCard.dataset.category = savedPosts[i].category;
+            postCard.dataset.category = savedPosts[i].category;
 
-let postTitle = document.createElement("h3");
-postTitle.textContent = savedPosts[i].title;
-postCard.appendChild(postTitle);
+            let postTitle = document.createElement("h3");
+            postTitle.textContent = savedPosts[i].title;
+            postCard.appendChild(postTitle);
 
-let postCategory = document.createElement("p");
+            let postCategory = document.createElement("p");
 
-let categoryName = savedPosts[i].category;
-categoryName = categoryName.charAt(0).toUpperCase() + categoryName.slice(1);
+            let categoryName = savedPosts[i].category;
+            categoryName = categoryName.charAt(0).toUpperCase() + categoryName.slice(1);
 
-postCategory.innerHTML = "<strong>Category:</strong> " + categoryName;
-postCard.appendChild(postCategory);
+            let categoryLabel = document.createElement("strong");
 
-let postDescription = document.createElement("p");
-postDescription.textContent = savedPosts[i].description;
-postCard.appendChild(postDescription);
+            categoryLabel.textContent = "Category: ";
 
-let anonymousLabel = document.createElement("p");
+            postCategory.appendChild(categoryLabel);
 
-let anonymousText = document.createElement("strong");
+            postCategory.appendChild(document.createTextNode(categoryName));
+            postCard.appendChild(postCategory);
 
-anonymousText.textContent = "Posted anonymously";
+            let postDescription = document.createElement("p");
+            postDescription.textContent = savedPosts[i].description;
+            postCard.appendChild(postDescription);
 
-anonymousLabel.appendChild(anonymousText);
+            let anonymousLabel = document.createElement("p");
 
-postCard.appendChild(anonymousLabel);
+            let anonymousText = document.createElement("strong");
 
-let postLink = document.createElement("a");
-postLink.href = "post-details.html?index=" + i;
-postLink.textContent = "Read Full Discussion";
-postCard.appendChild(postLink);
+            anonymousText.textContent = "Posted anonymously";
 
-let deleteButton = document.createElement("button");
+            anonymousLabel.appendChild(anonymousText);
 
-deleteButton.textContent = "Delete Post";
+            postCard.appendChild(anonymousLabel);
 
-deleteButton.classList.add("delete-post-btn");
+            let postLink = document.createElement("a");
+            postLink.href = "post-details.html?index=" + i;
+            postLink.textContent = "Read Full Discussion";
+            postCard.appendChild(postLink);
 
-postCard.appendChild(deleteButton);
+            let deleteButton = document.createElement("button");
 
-deleteButton.addEventListener("click", () => {
+            deleteButton.textContent = "Delete Post";
 
-    let confirmDelete = confirm("Are you sure you want to delete this post?");
+            deleteButton.classList.add("delete-post-btn");
 
-    if (confirmDelete) {
+            postCard.appendChild(deleteButton);
 
-        savedPosts.splice(i, 1);
+            deleteButton.addEventListener("click", () => {
 
-        localStorage.setItem("posts", JSON.stringify(savedPosts));
+                let confirmDelete = confirm("Are you sure you want to delete this post?");
 
-        window.location.reload();
+                if (confirmDelete) {
 
-    }
+                    savedPosts.splice(i, 1);
 
-});
+                    savePosts(savedPosts);
 
-postsContainer.appendChild(postCard);
+                    window.location.reload();
 
-let separator = document.createElement("hr");
-postsContainer.appendChild(separator);
+                }
+
+            });
+
+            postsContainer.appendChild(postCard);
+
+            let separator = document.createElement("hr");
+            postsContainer.appendChild(separator);
 
         }
 
     }
 
 }
+
+// CATEGORY FILTERS
+
+let selectedCategory = "all";
 
 let categoryButtons = document.querySelectorAll(".category-btn");
 
 let postCards = document.querySelectorAll(".post-card");
 
+let foundPost = false;
+
+function filterPosts() {
+
+    for (let i = 0; i < postCards.length; i++) {
+
+        let postText = postCards[i].textContent.toLowerCase();
+        let searchText = searchInput.value.toLowerCase();
+
+        let matchesSearch = postText.includes(searchText);
+
+        let matchesCategory = selectedCategory === "all" ||
+            postCards[i].dataset.category === selectedCategory;
+
+       if (matchesSearch && matchesCategory) {
+    postCards[i].style.display = "";
+    foundPost = true;
+} else {
+            postCards[i].style.display = "none";
+        }
+    }
+
+    let noResultsMessage = document.getElementById("no-results-message");
+
+if (!foundPost) {
+    noResultsMessage.style.display = "block";
+} else {
+    noResultsMessage.style.display = "none";
+}
+
+}
+
+if (searchInput !== null) {
+    searchInput.addEventListener("input", filterPosts);
+}
+
 for (let i = 0; i < categoryButtons.length; i++) {
 
     categoryButtons[i].addEventListener("click", () => {
 
-        let selectedCategory = categoryButtons[i].dataset.category;
+        selectedCategory = categoryButtons[i].dataset.category;
 
-        for (let j = 0; j < postCards.length; j++) {
-
-            let postCategory = postCards[j].dataset.category;
-
-            if (selectedCategory === "all" || selectedCategory === postCategory) {
-                postCards[j].style.display = "";
-            }
-            else {
-                postCards[j].style.display = "none";
-            }
-
-        }
+        filterPosts();
 
     });
 
 }
 
+// POST DETAILS PAGE
+
 let postDetailsContainer = document.getElementById("dynamic-post-details");
 
-postDetailsContainer.classList.add("post-details-card");
-
 if (postDetailsContainer !== null) {
+
+    postDetailsContainer.classList.add("post-details-card");
 
     let urlParams = new URLSearchParams(window.location.search);
 
     let postIndex = urlParams.get("index");
+    let postIndexNumber = Number(postIndex);
 
-    let savedPosts = JSON.parse(localStorage.getItem("posts"));
+    let savedPosts = getSavedPosts();
 
-    if (savedPosts !== null && postIndex !== null) {
+    if (
+        postIndex !== null &&
+        postIndex.trim() !== "" &&
+        Number.isInteger(postIndexNumber) &&
+        postIndexNumber >= 0 &&
+        savedPosts[postIndexNumber] !== undefined
+    ) {
 
-        let selectedPost = savedPosts[Number(postIndex)];
+        let selectedPost = savedPosts[postIndexNumber];
         if (selectedPost.comments === undefined) {
-    selectedPost.comments = [];
-}
-
-if (selectedPost.upvotes === undefined) {
-    selectedPost.upvotes = 0;
-}
-
-if (selectedPost.downvotes === undefined) {
-    selectedPost.downvotes = 0;
-}
-
-if (selectedPost.userVote === undefined) {
-    selectedPost.userVote = null;
-}
-localStorage.setItem("posts", JSON.stringify(savedPosts));
-let commentsContainer = document.getElementById("comments-container");
-commentsContainer.classList.add("comments-list");
-
-let commentInput = document.getElementById("comment-input");
-let commentSubmit = document.getElementById("comment-submit");
-if (commentsContainer !== null) {
-
-    for (let i = 0; i < selectedPost.comments.length; i++) {
-
-        let commentElement = document.createElement("p");
-
-        commentElement.textContent = selectedPost.comments[i];
-        commentElement.classList.add("comment-item");
-
-        commentsContainer.appendChild(commentElement);
-    }
-    if (commentSubmit !== null && commentInput !== null && commentsContainer !== null) {
-
-    commentSubmit.addEventListener("click", () => {
-
-        let commentText = commentInput.value.trim();
-
-        if (commentText === "") {
-            alert("Please write a comment!");
+            selectedPost.comments = [];
         }
-        else {
-            selectedPost.comments.push(commentText);
 
-            localStorage.setItem("posts", JSON.stringify(savedPosts));
-
-            let commentElement = document.createElement("p");
-            commentElement.textContent = commentText;
-            commentElement.classList.add("comment-item");
-
-            commentsContainer.appendChild(commentElement);
-
-            commentInput.value = "";
+        if (selectedPost.upvotes === undefined) {
+            selectedPost.upvotes = 0;
         }
-    });
-}
-}
-        console.log(selectedPost);
+
+        if (selectedPost.downvotes === undefined) {
+            selectedPost.downvotes = 0;
+        }
+
+        if (selectedPost.userVote === undefined) {
+            selectedPost.userVote = null;
+        }
+        savePosts(savedPosts);
+
+        let commentsContainer = document.getElementById("comments-container");
+
+        let commentInput = document.getElementById("comment-input");
+        let commentSubmit = document.getElementById("comment-submit");
+
+        if (commentsContainer !== null) {
+
+            commentsContainer.classList.add("comments-list");
+
+            for (let i = 0; i < selectedPost.comments.length; i++) {
+
+                let commentElement = document.createElement("p");
+
+                commentElement.textContent = selectedPost.comments[i];
+                commentElement.classList.add("comment-item");
+
+                commentsContainer.appendChild(commentElement);
+            }
+            if (commentSubmit !== null && commentInput !== null && commentsContainer !== null) {
+
+                commentSubmit.addEventListener("click", () => {
+
+                    let commentText = commentInput.value.trim();
+
+                    if (commentText === "") {
+                        alert("Please write a comment!");
+                    }
+                    else {
+                        selectedPost.comments.push(commentText);
+
+                        savePosts(savedPosts);
+
+                        let commentElement = document.createElement("p");
+                        commentElement.textContent = commentText;
+                        commentElement.classList.add("comment-item");
+
+                        commentsContainer.appendChild(commentElement);
+
+                        commentInput.value = "";
+                    }
+                });
+            }
+        }
+
         let postTitle = document.createElement("h2");
 
-postTitle.textContent = selectedPost.title;
+        postTitle.textContent = selectedPost.title;
 
-postDetailsContainer.appendChild(postTitle);
-let postCategory = document.createElement("p");
+        postDetailsContainer.appendChild(postTitle);
+        let postCategory = document.createElement("p");
 
-let categoryName = selectedPost.category;
+        let categoryName = selectedPost.category;
 
-categoryName = categoryName.charAt(0).toUpperCase() + categoryName.slice(1);
+        categoryName = categoryName.charAt(0).toUpperCase() + categoryName.slice(1);
 
-postCategory.innerHTML = "<strong>Category:</strong> " + categoryName;
+        let categoryLabel = document.createElement("strong");
 
-postDetailsContainer.appendChild(postCategory);
-let postDescription = document.createElement("p");
+        categoryLabel.textContent = "Category: ";
 
-postDescription.textContent = selectedPost.description;
+        postCategory.appendChild(categoryLabel);
 
-postDetailsContainer.appendChild(postDescription);
-let anonymousLabel = document.createElement("p");
+        postCategory.appendChild(document.createTextNode(categoryName));
 
-anonymousLabel.textContent = "Posted anonymously";
+        postDetailsContainer.appendChild(postCategory);
+        let postDescription = document.createElement("p");
 
-postDetailsContainer.appendChild(anonymousLabel);
+        postDescription.textContent = selectedPost.description;
 
-let voteCount = document.createElement("p");
-voteCount.textContent = "Upvotes: " + selectedPost.upvotes +
-    " | Downvotes: " + selectedPost.downvotes;
+        postDetailsContainer.appendChild(postDescription);
+        let anonymousLabel = document.createElement("p");
 
-    voteCount.classList.add("vote-count");
+        anonymousLabel.textContent = "Posted anonymously";
 
-postDetailsContainer.appendChild(voteCount);
+        postDetailsContainer.appendChild(anonymousLabel);
 
-let upvoteButton = document.createElement("button");
-upvoteButton.textContent = "▲ Upvote";
-upvoteButton.classList.add("upvote-btn");
+        let voteCount = document.createElement("p");
+        voteCount.textContent = "Upvotes: " + selectedPost.upvotes +
+            " | Downvotes: " + selectedPost.downvotes;
 
-postDetailsContainer.appendChild(upvoteButton);
+        voteCount.classList.add("vote-count");
 
-upvoteButton.addEventListener("click", () => {
+        postDetailsContainer.appendChild(voteCount);
 
-    if (selectedPost.userVote === "upvote") {
-        return;
+        let upvoteButton = document.createElement("button");
+        upvoteButton.textContent = "▲ Upvote";
+        upvoteButton.classList.add("upvote-btn");
+
+        postDetailsContainer.appendChild(upvoteButton);
+
+        upvoteButton.addEventListener("click", () => {
+
+            if (selectedPost.userVote === "upvote") {
+                return;
+            }
+
+            if (selectedPost.userVote === "downvote") {
+                selectedPost.downvotes--;
+            }
+
+            selectedPost.upvotes++;
+
+            selectedPost.userVote = "upvote";
+
+            savePosts(savedPosts);
+
+            voteCount.textContent = "Upvotes: " + selectedPost.upvotes +
+                " | Downvotes: " + selectedPost.downvotes;
+
+        });
+
+        let downvoteButton = document.createElement("button");
+        downvoteButton.textContent = "▼ Downvote";
+        downvoteButton.classList.add("downvote-btn");
+
+        postDetailsContainer.appendChild(downvoteButton);
+
+        downvoteButton.addEventListener("click", () => {
+
+            if (selectedPost.userVote === "downvote") {
+                return;
+            }
+
+            if (selectedPost.userVote === "upvote") {
+                selectedPost.upvotes--;
+            }
+
+            selectedPost.downvotes++;
+
+            selectedPost.userVote = "downvote";
+
+            savePosts(savedPosts);
+
+            voteCount.textContent = "Upvotes: " + selectedPost.upvotes +
+                " | Downvotes: " + selectedPost.downvotes;
+
+        });
+
     }
-
-    if (selectedPost.userVote === "downvote") {
-        selectedPost.downvotes--;
-    }
-
-    selectedPost.upvotes++;
-
-    selectedPost.userVote = "upvote";
-
-    localStorage.setItem("posts", JSON.stringify(savedPosts));
-
-    voteCount.textContent = "Upvotes: " + selectedPost.upvotes +
-        " | Downvotes: " + selectedPost.downvotes;
-
-});
-
-let downvoteButton = document.createElement("button");
-downvoteButton.textContent = "▼ Downvote";
-downvoteButton.classList.add("downvote-btn");
-
-postDetailsContainer.appendChild(downvoteButton);
-
-downvoteButton.addEventListener("click", () => {
-
-    if (selectedPost.userVote === "downvote") {
-        return;
-    }
-
-    if (selectedPost.userVote === "upvote") {
-        selectedPost.upvotes--;
-    }
-
-    selectedPost.downvotes++;
-
-    selectedPost.userVote = "downvote";
-
-    localStorage.setItem("posts", JSON.stringify(savedPosts));
-
-    voteCount.textContent = "Upvotes: " + selectedPost.upvotes +
-        " | Downvotes: " + selectedPost.downvotes;
-
-});
-
+    else {
+        postDetailsContainer.textContent = "This discussion is no longer available.";
     }
 
 }
