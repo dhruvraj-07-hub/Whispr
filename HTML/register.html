@@ -42,6 +42,18 @@
                     autocomplete="name"
                 >
 
+                <label for="whispr-id">Choose Your Whispr ID</label>
+<input
+    type="text"
+    id="whispr-id"
+    name="whispr-id"
+    placeholder="Choose a unique username"
+    required
+    minlength="3"
+    maxlength="20"
+    pattern="[A-Za-z0-9_]{3,20}"
+>
+
                 <label for="email">College Email</label>
                 <input
                     type="email"
@@ -91,6 +103,8 @@
     <footer>
         <p>Whispr - Your campus. Your voice.</p>
     </footer>
+
+    <script src="../JAVASCRIPT/script.js"></script>
 
 </body>
 </html>

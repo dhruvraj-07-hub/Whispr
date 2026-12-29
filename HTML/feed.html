@@ -18,10 +18,11 @@
     </header>
 
     <nav>
-        <a href="feed.html">Home</a>
-        <a href="create-post.html">Create Post</a>
-        <a href="index.html">Logout</a>
-    </nav>
+    <a href="feed.html">Home</a>
+    <a href="create-post.html">Create Post</a>
+    <a href="bookmarks.html">Bookmarks</a>
+    <a href="#" id="logout-btn">Logout</a>
+</nav>
 
     <main>
 
@@ -36,8 +37,63 @@
                 and participate in campus discussions.
             </p>
 
-            <a href="create-post.html">Create a New Post</a>
+            <a href="create-post.html" class="button-link">+ Create a New Post</a>
         </section>
+
+        <!-- Create Poll Section -->
+<section id="create-poll-section">
+
+    <button type="button" id="show-poll-form">
+        + Create a Poll
+    </button>
+
+    <form id="poll-form" style="display: none;">
+
+        <h2>Create a Poll</h2>
+
+        <label for="poll-category">Choose a Category:</label>
+
+<select id="poll-category" required>
+    <option value="">Select a category</option>
+    <option value="academics">Academics</option>
+    <option value="hostel">Hostel</option>
+    <option value="campus-life">Campus Life</option>
+    <option value="food">Food</option>
+    <option value="general">General</option>
+</select>
+
+        <input
+            type="text"
+            id="poll-question"
+            placeholder="Enter your poll question"
+            required
+        >
+
+        <div id="poll-options">
+
+            <input type="text" class="poll-option"
+                placeholder="Option 1" required>
+
+            <input type="text" class="poll-option"
+                placeholder="Option 2" required>
+
+        </div>
+
+        <button type="button" id="add-option-btn">
+            + Add Option
+        </button>
+
+        <button type="submit">
+            Create Poll
+        </button>
+
+        <button type="button" id="cancel-poll">
+            Cancel
+        </button>
+
+    </form>
+
+</section>
 
         <!-- Discussion Feed -->
         <section>
